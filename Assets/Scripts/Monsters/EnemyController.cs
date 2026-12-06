@@ -90,7 +90,7 @@ public class EnemyController : MonoBehaviour
         }
         moveDirection.Normalize();
 
-        rb.velocity = moveDirection * moveSpeed;
+        rb.linearVelocity = moveDirection * moveSpeed;
     }
     private void EnemyMoveAnimation()
     {
