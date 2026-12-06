@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -21,7 +19,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private SpriteRenderer playerGRX;
 
-    private Vector2 moveInput; 
+    private Vector2 moveInput;
     float currentSpeed;
 
 
@@ -42,7 +40,7 @@ public class PlayerController : MonoBehaviour
             Destroy(gameObject);
         }
 
-     
+
         if (anim == null)
         {
             anim = transform.GetComponent<Animator>();
@@ -85,7 +83,6 @@ public class PlayerController : MonoBehaviour
     {
         if (moveInput != Vector2.zero)
         {
-            Debug.Log("Move");
             anim.SetBool("isMoving", true);
         }
         else
@@ -101,7 +98,7 @@ public class PlayerController : MonoBehaviour
     private void MoveInputs()
     {
         moveInput.x = Input.GetAxisRaw("Horizontal");
-         
+
         moveInput.y = Input.GetAxisRaw("Vertical");
         moveInput.Normalize();
 

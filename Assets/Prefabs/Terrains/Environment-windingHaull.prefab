@@ -71,7 +71,7 @@ GameObject:
   - component: {fileID: 4186933180331831444}
   - component: {fileID: 4186933180331831445}
   m_Layer: 0
-  m_Name: Environment
+  m_Name: Environment-windingHaull
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
