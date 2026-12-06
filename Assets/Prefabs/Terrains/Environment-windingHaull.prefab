@@ -23,12 +23,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4186933179990104290}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4186933180331831444}
-  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4186933180231121603
 GameObject:
@@ -53,12 +54,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4186933180231121603}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4186933180331831444}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4186933180331831447
 GameObject:
@@ -84,15 +86,16 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4186933180331831447}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4186933180231121600}
   - {fileID: 4186933180566938222}
   - {fileID: 4186933179990104291}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4186933180331831445
 MonoBehaviour:
@@ -106,11 +109,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b1fe50a486bcd4409ae69e37867b2e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  useRandomSeed: 1
+  seed: 12345
   useRoundEdges: 1
-  maxRoomSize: 27
-  minRoomSize: 3
-  windingHaullPecent: 37
+  maxWalkLength: 27
+  minWalkLength: 3
+  windingHaullPercent: 37
   type: 2
+  mapHalfExtent: 80
+  carveStartRoom: 1
+  corridorWidth: 1
+  chamberMinSize: 7
+  chamberMaxSize: 15
+  giantChamberChance: 20
+  giantChamberMultiplier: 1.8
+  caveChamberCount: 3
+  hiddenChamberCount: 2
+  hiddenMinSize: 5
+  hiddenMaxSize: 11
+  hiddenTunnelMin: 2
+  hiddenTunnelMax: 4
+  hiddenPadding: 2
+  hiddenPlacementAttempts: 200
+  lootPerHiddenChamber: 2
+  guardsPerHiddenChamber: 1
+  exitPoints:
+  - label: Stairs
+    prefab: {fileID: 3778184788105894454, guid: f2efe2334277e0145a1cbdbe52b15799,
+      type: 3}
+    direction: 1
+    count: 1
+  exitMinDistanceFromStart: 12
+  exitMinSpacing: 10
+  exitFarPercent: 40
   randomItemsPrefabs:
   - {fileID: 8435557255247161526, guid: 40fea6e43f805804ebdb9d9657d224d9, type: 3}
   - {fileID: 487320825930149657, guid: bd2d0aaa2753df44f94e821aa4a8a680, type: 3}
@@ -154,16 +185,24 @@ MonoBehaviour:
   - {fileID: 4806744537289159696, guid: 35c5da4e85ac8d74abb2f62ab36465a1, type: 3}
   - {fileID: 7118155102942257448, guid: 1eedcd5c900a62e4fa42bfeb33cc2d08, type: 3}
   - {fileID: 5332697177394087052, guid: 93dc5ec7a005a0543a2dd3d21575c6ff, type: 3}
-  wallprefabs: {fileID: 3227298677509181853, guid: bfedb06343c1a2a4ca2813dc03ca7612, type: 3}
-  floorprefabs: {fileID: 1727435359472261404, guid: d4a9e3aad513cf94888bfcafa13dc752, type: 3}
-  tilePrefab: {fileID: 3699149182288914888, guid: 11e8203552b9d2042b4a63b4df84e961, type: 3}
-  exitDoorPrefab: {fileID: 2300657746447866204, guid: ee533a29752ab8b44bcf7a8fac1d45f1, type: 3}
+  wallprefabs: {fileID: 3227298677509181853, guid: bfedb06343c1a2a4ca2813dc03ca7612,
+    type: 3}
+  floorprefabs: {fileID: 1727435359472261404, guid: d4a9e3aad513cf94888bfcafa13dc752,
+    type: 3}
+  exitDoorPrefab: {fileID: 2300657746447866204, guid: ee533a29752ab8b44bcf7a8fac1d45f1,
+    type: 3}
+  secretDoorPrefab: {fileID: 6866235758107411862, guid: 978d6d82f030d304b837ebe787e6c46e,
+    type: 3}
+  hiddenLootPrefabs:
+  - {fileID: 5781453979696089308, guid: c4a5fc1f364f43c43b0854ee57f05181, type: 3}
   tilesHolder: {fileID: 4186933180566938193}
   wallsHolder: {fileID: 4186933180231121603}
   itemsHolder: {fileID: 4186933179990104290}
   totalFloorCount: 1000
   itemSpawnPercent: 6.5
   enemySpawnPercent: 3.3
+  enemySafeRadius: 5
+  tilesPerFrame: 400
   minX: 0
   maxX: 0
   minY: 0
@@ -191,10 +230,11 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4186933180566938193}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4186933180331831444}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
